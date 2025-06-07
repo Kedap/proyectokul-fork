@@ -1,0 +1,63 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2">
+      <div class="card">
+        <div class="card-body text-center">
+          <span class="titulo">LISTADO DE PRODUCTOS</span>
+          <button class="btn btn-success float-end" routerLink="/crear-producto">NUEVO</button>
+          
+          <table class="table table-striped mt-3">
+            <thead>
+              <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Categoria</th>
+                <th scope="col">Ubicacion</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let producto of productos">
+                <td>{{ producto.nombre }}</td>
+                <td>{{ producto.categoria }}</td>
+                <td>{{ producto.ubicacion }}</td>
+                <td>{{ producto.precio | currency }}</td>
+                <td>
+                  <i class="fas fa-edit text-danger me-2" 
+                     [routerLink]="['/editar-producto', producto._id]"></i>
+                  <i class="fas fa-trash text-primary" 
+                     (click)="eliminarProducto(producto._id!)"></i>
+                </td>
+              </tr>
+              <tr>
+                <th>CocaCola</th>
+                    <td>Bedida</td>
+                    <td>México</td>
+                    <td>$20.00 MNX</td>
+                    <td>
+                    <i class="fa-solid fa-pen-to-square text-danger"></i>
+                    <i class="fa-solid fa-trash text-primary"></i>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Mundet sidral</th>
+                    <td>Bedida</td>
+                    <td>México</td>
+                    <td>$20.00 MNX</td>
+                    <td>
+                    <i class="fa-solid fa-pen-to-square text-danger"></i>
+                    <i class="fa-solid fa-trash text-primary"></i>
+                    </td>
+                    </tr>
+                    <tr>
+                    <th scope="row">3</th>
+                    <td colspan="2">Larry the Bird</td>
+                    <td>@twitter</td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

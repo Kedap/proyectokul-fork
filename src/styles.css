@@ -1,1 +1,35 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+
+body {
+  background: #2c3e50;
+  background: linear-gradient(to right, #3498db, #2c3e50);
+  min-height: 100vh;
+  padding: 20px 0;
+}
+
+.titulo {
+  font-size: 1.8rem;
+  font-family: 'Merriweather', serif;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.container {
+  max-width: 1200px;
+}
+
+.fas {
+  cursor: pointer;
+  margin: 0 5px;
+  font-size: 1.2rem;
+  
+  &.fa-edit { color: #dc3545; }
+  &.fa-trash { color: #0d6efd; }
+}
+
+.card {
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
