@@ -8,7 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-crear-producto',
   templateUrl: './crear-producto.component.html',
-  styleUrls: ['./crear-producto.component.scss']
+  styleUrls: ['./crear-producto.component.css'],
 })
 export class CrearProductoComponent implements OnInit {
   productoForm: FormGroup;
@@ -19,13 +19,13 @@ export class CrearProductoComponent implements OnInit {
     private router: Router,
     private productoService: ProductoService,
     private toastr: ToastrService,
-    private aRouter: ActivatedRoute
+    private aRouter: ActivatedRoute,
   ) {
     this.productoForm = this.fb.group({
       nombre: ['', Validators.required],
       categoria: ['', Validators.required],
       ubicacion: ['', Validators.required],
-      precio: ['', [Validators.required, Validators.min(0.01)]]
+      precio: ['', [Validators.required, Validators.min(0.01)]],
     });
     this.id = this.aRouter.snapshot.paramMap.get('id');
   }
@@ -36,12 +36,12 @@ export class CrearProductoComponent implements OnInit {
 
   verificarEdicion() {
     if (this.id) {
-      this.productoService.obtenerProducto(this.id).subscribe(producto => {
+      this.productoService.obtenerProducto(this.id).subscribe((producto) => {
         this.productoForm.patchValue({
           nombre: producto.nombre,
           categoria: producto.categoria,
           ubicacion: producto.ubicacion,
-          precio: producto.precio
+          precio: producto.precio,
         });
       });
     }
@@ -52,15 +52,17 @@ export class CrearProductoComponent implements OnInit {
       nombre: this.productoForm.get('nombre')?.value,
       categoria: this.productoForm.get('categoria')?.value,
       ubicacion: this.productoForm.get('ubicacion')?.value,
-      precio: this.productoForm.get('precio')?.value
+      precio: this.productoForm.get('precio')?.value,
     };
 
     if (this.id) {
       // Actualizar
-      this.productoService.actualizarProducto(this.id, PRODUCTO).subscribe(() => {
-        this.toastr.success('Producto actualizado correctamente', 'Éxito');
-        this.router.navigate(['/']);
-      });
+      this.productoService
+        .actualizarProducto(this.id, PRODUCTO)
+        .subscribe(() => {
+          this.toastr.success('Producto actualizado correctamente', 'Éxito');
+          this.router.navigate(['/']);
+        });
     } else {
       // Crear
       this.productoService.crearProducto(PRODUCTO).subscribe(() => {
